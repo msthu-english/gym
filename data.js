@@ -9,7 +9,7 @@
     cardio: { n: 'Cardio', c: '#ff4d4d' }
   };
   const EQUIP = {
-    bw: 'Không dụng cụ', db: 'Tạ đơn', bb: 'Tạ đòn', cable: 'Cáp', machine: 'Máy', bar: 'Xà', band: 'Dây kháng lực', kb: 'Tạ ấm'
+    bw: 'Không dụng cụ', db: 'Tạ đơn', bb: 'Tạ đòn', bench: 'Ghế tập', cable: 'Cáp', machine: 'Máy', bar: 'Xà', band: 'Dây kháng lực', kb: 'Tạ ấm'
   };
   const HOME = new Set(['bw', 'db', 'band', 'kb', 'bar']);
   const MUSCLES = {
@@ -427,6 +427,29 @@
       x: ['Đẩy bằng chân dưới', 'Bục quá cao'],
       tip: 'Cầm thêm tạ đơn để tăng độ khó.' },
 
+    // ===== BỔ SUNG theo yêu cầu =====
+    { id: 'decline_crunch', n: 'Gập bụng ghế dốc', en: 'Decline Crunch', g: 'abs', e: 'bench', lv: 2, c: 0,
+      m: ['abs'], m2: ['obliques'], per: 2.2,
+      sg: `<line x1="152" y1="127" x2="68" y2="157" stroke="#3a4859" stroke-width="9" stroke-linecap="round"/><rect x="104" y="143" width="7" height="50" fill="#283240"/><rect x="164" y="128" width="6" height="64" fill="#283240"/><circle cx="184" cy="128" r="6" fill="#3a4859"/><circle cx="178" cy="150" r="6" fill="#3a4859"/>`,
+      f: [{ hip: [138, 120], t: -70, lf: [181, 140, 1], ft: 160, ah: [10, 2, 1, 's'] }, { t: -138 }],
+      s: ['Nằm trên ghế dốc, đầu thấp hơn hông, móc chân dưới đệm.', 'Tay khoanh trước ngực hoặc để nhẹ sau đầu.', 'Siết bụng cuộn người lên đến khi lưng gần thẳng đứng.', 'Hạ chậm, không thả rơi lưng xuống ghế.'],
+      x: ['Kéo cổ bằng tay', 'Dùng đà quăng người'],
+      tip: 'Ghế càng dốc càng khó. Ôm thêm bánh tạ trước ngực để tăng tải.' },
+    { id: 'good_morning', n: 'Good morning tạ đòn', en: 'Barbell Good Morning', g: 'glutes', e: 'bb', lv: 2, c: 1,
+      m: ['hamstrings', 'glutes'], m2: ['lowerback'], per: 2.8,
+      sg: `<rect x="40" y="-12" width="6" height="205" rx="2" fill="#222b36"/><rect x="200" y="-12" width="6" height="205" rx="2" fill="#222b36"/>`, dg: ['bbS:17'],
+      f: [{ hip: [120, 115], t: 180, lf: [123, 190, 1], ah: [-4, 4, -1, 's'] }, { hip: [102, 119], t: 98 }],
+      s: ['Đặt tạ đòn trên vai sau (có thể dùng máy Smith), chân rộng bằng hông, gối hơi chùng.', 'Giữ lưng thẳng, đẩy hông ra sau và gập thân về trước đến gần song song sàn.', 'Cảm nhận đùi sau căng, siết mông đẩy hông về trước để đứng thẳng.'],
+      x: ['Cong lưng', 'Gập gối nhiều (thành squat)', 'Tạ quá nặng'],
+      tip: 'Tập mông và đùi sau mà ít làm to đùi trước. Bắt đầu với tạ nhẹ.' },
+    { id: 'stiff_deadlift', n: 'Stiff-leg deadlift tạ đòn', en: 'Stiff-leg Deadlift', g: 'glutes', e: 'bb', lv: 2, c: 1,
+      m: ['hamstrings', 'glutes'], m2: ['lowerback', 'forearms'], per: 3,
+      dg: ['bb:17'],
+      f: [{ hip: [125, 115], t: 180, lf: [126, 190, 1], a: [2, 2] }, { hip: [107, 118], t: 90, a: [0, 0] }],
+      s: ['Đứng rộng bằng hông, cầm tạ đòn trước đùi, gối gần như thẳng (chỉ hơi mở khoá).', 'Đẩy hông ra sau, hạ tạ sát chân xuống gần sàn, lưng luôn thẳng.', 'Siết mông và đùi sau kéo người đứng lên.'],
+      x: ['Cong lưng khi hạ thấp', 'Khoá cứng gối hoàn toàn', 'Tạ xa người'],
+      tip: 'Giãn đùi sau sâu hơn Romanian deadlift – hạ đến mức lưng còn giữ thẳng được.' },
+
     // ===== BỔ SUNG: ưu tiên nam =====
     { id: 'skull_crusher', n: 'Nằm duỗi tay sau tạ đòn', en: 'Skull Crusher', g: 'triceps', e: 'bb', lv: 2, c: 0,
       m: ['triceps'], per: 2.4,
@@ -439,7 +462,7 @@
   // Đối tượng phù hợp: m = ưu tiên nam, f = ưu tiên nữ, còn lại cả hai
   const SX = {
     m: ['bench_press', 'dips', 'cable_fly', 'barbell_row', 'deadlift', 'ohp', 'barbell_curl', 'hammer_curl', 'diamond_pushup', 'skull_crusher', 'back_squat'],
-    f: ['incline_pushup', 'hip_thrust', 'glute_bridge', 'kb_swing', 'sumo_squat', 'donkey_kick', 'side_leg_raise', 'cable_kickback', 'band_curl', 'jumping_jack']
+    f: ['good_morning', 'stiff_deadlift', 'incline_pushup', 'hip_thrust', 'glute_bridge', 'kb_swing', 'sumo_squat', 'donkey_kick', 'side_leg_raise', 'cable_kickback', 'band_curl', 'jumping_jack']
   };
   EX.forEach(e => { e.sx = SX.m.includes(e.id) ? 'm' : SX.f.includes(e.id) ? 'f' : 'u'; });
 
